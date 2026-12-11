@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a. everly</title>
+<meta name="claude:search" content="Site pessoal da escritora a. everly, autora de dark romance. Apresenta os livros red lines e the curse of almost, cada um com a sua página de mundo, uma lojinha de livros no Estante Virtual e um espaço de projetos de design. Visual noturno de papel granulado com poeira de estrelas, tudo em caixa baixa e serifa delicada, com um letreiro gigante interativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121211;--ink:#f4f0ea;--mut:#a9a39b;--grei:#d8d1c6;--card:#1b1a18}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "EB Garamond",Garamond,"Times New Roman",serif;text-transform:lowercase;letter-spacing:-.2px;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,footer{position:relative;z-index:1}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;padding:0 1.5em;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:#121211;font:400 17px/1 "EB Garamond",serif;text-transform:lowercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.pill:hover{background:transparent;color:var(--ink);transform:translateY(-2px)}
+.pill.ghost{background:transparent;color:var(--ink)}
+.pill.ghost:hover{background:var(--ink);color:#121211}
+a:focus-visible,button:focus-visible{outline:1.5px solid var(--grei);outline-offset:4px}
+.wht{filter:invert(1)}
+.note{font-size:14px;color:var(--mut);font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .5s,backdrop-filter .5s}
+.head.solid{background:rgba(10,10,9,.72);backdrop-filter:blur(12px)}
+.head .bar,.head .logo img{transition:all .4s}
+.head.solid .bar{height:0;padding:0;opacity:0;overflow:hidden}
+.head.solid nav.top .wrap{padding-top:10px;padding-bottom:8px;gap:2px}
+.head.solid nav.top .logo img{height:34px}
+.bar{text-align:center;font-size:14px;padding:10px 16px;color:var(--grei);opacity:.85}
+nav.top{position:relative}
+nav.top .wrap{display:grid;justify-items:center;gap:8px;padding-top:16px;padding-bottom:18px}
+nav.top .logo img{height:58px;width:auto}
+nav.top ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav.top ul a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;font-size:17px;border-bottom:1px solid transparent;transition:border-color .25s}
+nav.top ul a:hover{border-color:var(--ink)}
+@media(max-width:600px){nav.top .logo img{height:44px}nav.top ul{gap:2px 16px}}
+</style>
+<canvas id="smoke" aria-hidden="true"></canvas>
+<style>#smoke{position:fixed;inset:0;width:100vw;height:100vh;z-index:30;pointer-events:none}</style>
+<div class="head" id="head">
+<div class="bar">a lojinha está aberta no estante virtual</div>
+<nav class="top" aria-label="principal">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="a. everly, início"><img class="wht" src="img/assinatura.png" alt="a. everly"></a>
+    <ul>
+      <li><a href="#livros">livros</a></li>
+      <li><a href="#lojinha">lojinha</a></li>
+      <li><a href="#sobre">sobre</a></li>
+      <li><a href="#projetos">projetos</a></li>
+    </ul>
+  </div>
+</nav>
+</div>
+
+<main>
+<style>
+.hero{position:relative;min-height:100svh;padding-top:150px!important;display:grid;align-items:center;overflow:hidden;padding:clamp(24px,5vw,60px) 0}
+.media{position:absolute;inset:0;mask:none}
+.media video,.media canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media video::-webkit-media-controls,.media video::-webkit-media-controls-start-playback-button,.media video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
+.media video{pointer-events:none}
+.media canvas{filter:grayscale(1) brightness(.85) contrast(1.05)}
+.hero{background:#050505}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(transparent,#121211);pointer-events:none}
+.hero .wrap{position:relative;pointer-events:none;width:100%;display:grid;justify-items:center;text-align:center;gap:22px}
+.word{position:relative;margin:0;font-weight:400;font-size:clamp(64px,16.5vw,250px);line-height:.8;letter-spacing:-.045em;white-space:nowrap;user-select:none;touch-action:pan-y}
+.word span{display:inline-block;font-variation-settings:"wght" 400;will-change:transform}
+.hero p{margin:0;font-size:clamp(19px,2vw,23px);max-width:42ch;color:var(--grei)}
+.hero .word,.hero .btns{pointer-events:auto}
+.hero p{text-shadow:0 1px 14px rgba(0,0,0,1),0 0 30px rgba(0,0,0,.8)}
+.hero .pill.ghost{background:rgba(18,18,17,.55);backdrop-filter:blur(6px)}
+.hero .pill.ghost:hover{background:var(--ink)}
+.hero .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+</style>
+<header class="hero" id="inicio">
+  <div class="media" id="media" aria-hidden="true">
+    <video id="vid" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback></video>
+    <canvas id="ash"></canvas>
+  </div>
+  <div class="wrap">
+    <h1 class="word" id="word" aria-label="a. everly"><span>a</span><span>.</span>&nbsp;<span>e</span><span>v</span><span>e</span><span>r</span><span>l</span><span>y</span></h1>
+    <p>escrevo romances porque a realidade tem um péssimo desenvolvimento de personagens e, francamente, eu faria algumas alterações no roteiro.</p>
+    <div class="btns">
+      <a class="pill" href="#livros">conhecer os livros</a>
+      <a class="pill ghost" href="#lojinha">visitar a lojinha</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.ttl{text-align:center;font-weight:400;font-style:italic;font-size:clamp(44px,7vw,84px);line-height:1;letter-spacing:-.02em;margin:0 0 22px}
+.sec{padding:clamp(72px,10vw,130px) 0 0}
+#livros .wrap{position:relative}
+.ghostword{position:absolute;left:50%;top:clamp(-10px,-2vw,0px);translate:-50% 0;white-space:nowrap;font-size:clamp(90px,16vw,230px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(244,240,234,.13);pointer-events:none;z-index:-1}
+#livros .ttl{position:relative;padding-top:clamp(20px,4vw,56px)}
+.lead{text-align:center;color:var(--grei);max-width:46ch;margin:0 auto clamp(32px,5vw,52px)}
+</style>
+
+<style>
+.tick{border-top:1px solid rgba(244,240,234,.22);border-bottom:1px solid rgba(244,240,234,.22);overflow:hidden;padding:12px 0;font-style:italic;font-size:17px;color:var(--grei)}
+.tick div{display:flex;gap:2.4em;width:max-content;animation:roll 46s linear infinite}
+@keyframes roll{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="sec" id="livros">
+  <div class="wrap">
+    <div class="ghostword" aria-hidden="true">meus livros</div><h2 class="ttl">os livros</h2>
+    <p class="lead">cada livro tem o seu próprio mundo. clique na capa para entrar.</p>
+    <style>
+    .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);max-width:980px;margin:0 auto}
+    .book{display:grid;justify-items:center;text-align:center;gap:20px;text-decoration:none}
+    .book .cvw{position:relative;width:min(62%,210px)}
+    .book .cv{width:100%;aspect-ratio:47/75;object-fit:cover;border-radius:4px;box-shadow:0 30px 60px -24px #000;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+    .book:hover .cv{transform:translateY(-8px) rotate(-1.5deg)}
+    .badge{display:inline-block;font-size:14px;line-height:1;padding:7px 12px 8px;border-radius:999px;background:var(--grei);color:#121211}
+    .book .badge{position:absolute;top:-12px;left:50%;translate:-50% 0;white-space:nowrap}
+    .book .t{filter:invert(1);height:clamp(76px,10vw,130px);width:auto;max-width:100%;object-fit:contain;margin-top:8px}
+    .book .q{filter:invert(1);opacity:.7;width:min(100%,380px)}
+    .book .go{font-style:italic;font-size:18px;border-bottom:1px solid var(--mut);padding-bottom:2px;transition:border-color .25s,letter-spacing .4s}
+    .book:hover .go{border-color:var(--ink);letter-spacing:.3px}
+    @media(max-width:720px){.books{grid-template-columns:1fr}}
+    </style>
+    <div class="books" id="books"></div>
+  </div>
+</section>
+
+<section class="sec" id="lojinha">
+  <div class="wrap">
+    <h2 class="ttl">a lojinha</h2>
+    <p class="lead">livros da minha estante que estão procurando outra casa, à venda pelo estante virtual.</p>
+    <style>
+    .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:clamp(28px,4vw,44px)}
+    .filters button{min-height:44px;padding:0 1.2em;border-radius:999px;border:1px solid rgba(244,240,234,.45);background:transparent;color:var(--ink);font:400 16px "EB Garamond",serif;text-transform:lowercase;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+    .filters button[aria-pressed=true],.filters button:hover{background:var(--ink);color:#121211;border-color:var(--ink)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;margin:0 auto;gap:clamp(28px,4vw,48px) clamp(16px,2.4vw,32px)}
+    .item{display:grid;justify-items:center;text-align:center;gap:6px;text-decoration:none}
+    .item .c{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center}
+    .item .bk{width:62%;aspect-ratio:2/3;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:0 22px 34px -16px #000;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+    .item:hover .bk{transform:translateY(-8px) rotate(-2deg)}
+    .item .bk b{font-weight:500;font-size:clamp(14px,1.4vw,17px);line-height:1.1}
+    .item .bk i{font-size:12px;opacity:.75}
+    .item .badge{position:absolute;top:0;left:0}
+    .item h3{margin:8px 0 0;font-weight:400;font-size:17px;line-height:1.25}
+    .item .a{color:var(--mut);font-size:15px}
+    .item .p{font-size:15px}
+    .item s{color:var(--mut);margin-right:6px}
+    .shop-foot{display:grid;justify-items:center;gap:14px;margin-top:clamp(40px,5vw,60px);text-align:center}
+    
+    @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    </style>
+    <div class="grid" id="grid"></div>
+    <div class="shop-foot">
+      <a class="pill" href="https://www.estantevirtual.com.br/sebos-e-livreiros/aeverly-livros?sellerId=1011394" target="_blank" rel="noopener">ver tudo no estante virtual</a>
+          </div>
+  </div>
+</section>
+
+<section id="sobre" style="margin-top:clamp(90px,12vw,150px)">
+  <style>
+  #sobre{border-top:1px solid rgba(244,240,234,.15);border-bottom:1px solid rgba(244,240,234,.15)}
+  #sobre .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(92vh,820px)}
+  #sobre .ph{overflow:hidden;position:relative;cursor:pointer}
+  #sobre .ph .alt{position:absolute;inset:0;opacity:0;transition:opacity .9s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+  #sobre .ph:hover .alt,#sobre .ph.on .alt{opacity:1}
+  #sobre .ph img{width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+  #sobre .ph:hover img{transform:scale(1.03)}
+  #sobre .tx{display:grid;align-content:center;padding:clamp(40px,7vw,96px) clamp(24px,6vw,88px)}
+  #sobre .hd{display:flex;align-items:center;gap:20px;margin-bottom:32px}
+  #sobre .hd h2{margin:0;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.02em}
+  #sobre .hd i{flex:0 0 clamp(48px,8vw,110px);height:1px;background:var(--ink)}
+  #sobre p{font-size:clamp(19px,1.6vw,21px);max-width:42ch;margin:0 0 16px;color:var(--grei)}
+  #sobre .cit{filter:invert(1);opacity:.7;width:min(100%,440px);margin:26px 0 30px}
+  #sobre .arr{display:inline-flex;align-items:center;gap:14px;text-decoration:none;font-style:italic;min-height:44px}
+  #sobre .arr span{display:block;width:48px;height:1px;background:var(--ink);position:relative;transition:width .4s}
+  #sobre .arr span::after{content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;border-top:1px solid var(--ink);border-right:1px solid var(--ink);rotate:45deg}
+  #sobre .arr:hover span{width:80px}
+  @media(max-width:800px){#sobre .split{grid-template-columns:1fr;min-height:0}#sobre .ph{aspect-ratio:4/5}}
+  </style>
+  <div class="split">
+    <div class="ph" id="ph" tabindex="0" aria-label="fotos da autora"><img src="img/autora-2.jpg" alt="retrato em preto e branco da autora"><img class="alt" src="img/autora-1.jpg" alt="outro retrato em preto e branco da autora"></div>
+    <div class="tx">
+      <div class="hd"><h2>sobre a autora</h2><i></i></div>
+      <p>escrevo desde os treze anos, quando descobri que inventar problemas para pessoas fictícias era consideravelmente mais interessante do que resolver os meus.</p>
+      <p>hoje, escrevo new adult e continuo fascinada pelas contradições humanas, pelo amor em suas manifestações menos convenientes e pela distância entre quem somos e quem gostaríamos de ser.</p>
+      <p>também me aventuro pelo design porque, aparentemente, uma única obsessão criativa não era suficiente. este site é o resultado da minha incapacidade de escolher apenas uma coisa para fazer da vida. ♡</p>
+      <img class="cit" src="img/citacao-autora.png" alt="i'm just a paperweight in shades of greige">
+      <a class="arr" href="#livros">ler os livros <span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projetos">
+  <style>
+  .proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+  .proj div{aspect-ratio:4/5;border-radius:24px;border:1px solid rgba(244,240,234,.22);background:rgba(255,255,255,.025);display:grid;place-items:center;text-align:center;gap:8px;padding:24px;transition:background .35s,border-color .35s}
+  .proj div:hover{background:rgba(255,255,255,.06);border-color:rgba(244,240,234,.5)}
+  .proj b{font-weight:400;font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.1}
+  @media(max-width:760px){.proj{grid-template-columns:1fr 1fr}.proj div:last-child{grid-column:1/-1;aspect-ratio:auto;min-height:180px}}
+  </style>
+  <div class="wrap">
+    <h2 class="ttl">projetos</h2>
+    <p class="lead">design e outras coisas que comecei por curiosidade e levei longe demais.</p>
+    <div class="proj">
+      <div><span><span class="badge">em breve</span><br><br><b>estudos de capa</b></span></div>
+      <div><span><span class="badge">em breve</span><br><br><b>letreiros</b></span></div>
+      <div><span><span class="badge">em breve</span><br><br><b>o próximo</b></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{margin-top:clamp(90px,12vw,150px);padding:clamp(48px,7vw,80px) 0 28px;border-top:1px solid rgba(244,240,234,.15);background:#0b0b0a}
+footer .wrap{display:grid;justify-items:center;gap:26px;text-align:center}
+footer .sig{width:min(100%,560px);filter:invert(1)}
+footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;list-style:none;margin:0;padding:0}
+footer ul a{display:inline-flex;min-height:40px;align-items:center;text-decoration:none;border-bottom:1px solid transparent}
+footer ul a:hover{border-color:var(--ink)}
+footer small{font-size:14px;color:var(--mut)}
+</style>
+<footer>
+  <div class="wrap">
+    <img class="sig" src="img/assinatura.png" alt="a. everly">
+    <ul>
+      <li><a href="#livros">livros</a></li>
+      <li><a href="#lojinha">lojinha</a></li>
+      <li><a href="#sobre">sobre</a></li>
+      <li><a href="#projetos">projetos</a></li>
+    </ul>
+    <small>conteúdo para maiores de 18 anos · © 2026 a. everly</small>
+  </div>
+</footer>
+
+<style>
+.play{position:fixed;left:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px 6px 6px;border-radius:999px;background:rgba(10,10,9,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(244,240,234,.18);color:var(--ink);text-decoration:none;font-size:16px;line-height:1.1;transition:background .35s,border-color .35s,transform .35s}
+.play:hover{background:rgba(244,240,234,.92);color:#121211;border-color:transparent;transform:translateY(-2px)}
+.disc{flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#f4f0ea 0 3px,#121211 3.5px 6px,#2a2826 6.5px 7px,#121211 7.5px 10px,#2a2826 10.5px 11px,#121211 11.5px 14px,#2a2826 14.5px 15px,#121211 15.5px);box-shadow:inset 0 0 0 1px rgba(244,240,234,.25);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.play:hover .disc{animation-duration:2s}
+.play small{display:block;font-size:13px;opacity:.7}
+@media(max-width:600px){.play{left:12px;bottom:12px;min-height:46px;font-size:15px;padding-right:14px}.disc{width:34px;height:34px}}
+</style>
+<a class="play" href="https://open.spotify.com/playlist/0Zt9Vs1KhxlkPXS1RmUiuh" target="_blank" rel="noopener" aria-label="ouvir a playlist da autora no spotify">
+  <span class="disc" aria-hidden="true"></span>
+  <span>ouvir a minha playlist ♡<small>no spotify</small></span>
+</a>
+
+<style>
+.world{position:fixed;inset:0;z-index:50;overflow-y:auto;background:#0b0b0a;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.world.on{opacity:1;visibility:visible}
+.world .bgc{position:fixed;inset:0;background-size:cover;background-position:center;filter:blur(40px) brightness(.32);transform:scale(1.2)}
+.world .wrap{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center;padding-block:100px 56px;max-width:1080px}
+.world .cv{border-radius:6px;box-shadow:0 40px 80px -24px #000;width:100%;max-width:400px;justify-self:center;transform:translateY(24px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.world.on .cv{transform:none}
+.world .t{filter:invert(1);max-width:min(100%,480px);max-height:130px;object-fit:contain;object-position:left}
+.world .q{filter:invert(1);opacity:.75;max-width:min(100%,520px);margin:26px 0}
+.world p{max-width:44ch;font-size:clamp(19px,1.7vw,21px);margin:0 0 14px;color:var(--grei)}
+.world .soon{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.world .close{position:fixed;top:16px;right:16px;z-index:2}
+@media(max-width:760px){.world .wrap{grid-template-columns:1fr}.world .cv{max-width:280px}}
+</style>
+<div class="world" id="world" role="dialog" aria-modal="true" aria-label="mundo do livro">
+  <div class="bgc" id="wbg"></div>
+  <button class="pill close" id="close">voltar</button>
+  <div class="wrap" id="wbody"></div>
+</div>
+
+<script>
+{
+
+const books=[
+  {id:'red-lines',name:'red lines',cover:'img/capa-red-lines.jpg',title:'img/titulo-red-lines.png',quote:'img/citacao-red-lines.png',qt:'got caught in the red lines, bleeding through the streetlights'},
+  {id:'the-curse-of-almost',name:'the curse of almost',cover:'img/capa-curse.jpg',title:'img/titulo-curse.png',quote:'img/citacao-curse.png',qt:'when doing the right thing gets you nowhere, why not try the reverse?'}
+];
+const tw=['red lines','the curse of almost','new adult','livros com outra casa no estante virtual'];document.getElementById('tick').innerHTML=Array(6).fill(tw).flat().map(w=>`<span>${w} ·</span>`).join('');
+document.getElementById('books').innerHTML=books.map(b=>`
+  <a class="book" href="#${b.id}">
+    <div class="cvw"><img class="cv" src="${b.cover}" alt="capa de ${b.name}"><span class="badge">em produção</span></div>
+    <img class="t" src="${b.title}" alt="${b.name}">
+    <img class="q" src="${b.quote}" alt="${b.qt}">
+    <span class="go">entrar no mundo</span>
+  </a>`).join('');
+
+const store='https://www.estantevirtual.com.br/sebos-e-livreiros/aeverly-livros?sellerId=1011394';
+const shop=[
+  {t:'vow of thieves',img:'img/loja/vow-of-thieves.jpg',a:'mary e. pearson',y:2019,p:79.9,s:'novo',u:'https://www.estantevirtual.com.br/livro/vow-of-thieves-TZ1-2321-000',bc:'#2a2826',fc:'#e9e3d9'},
+  {t:'the heart of betrayal',img:'img/loja/heart-of-betrayal.jpg',a:'mary pearson',y:2016,p:45.9,s:'novo',u:'https://www.estantevirtual.com.br/livro/the-heart-of-betrayal-cronicas-de-amor-e-odio-TZ1-2290-000',bc:'#d8d1c6',fc:'#121211'},
+  {t:'the beauty of darkness',img:'img/loja/beauty-of-darkness.jpg',a:'mary pearson',y:2017,p:49.9,s:'novo',u:'https://www.estantevirtual.com.br/livro/the-beauty-of-darkness-cronicas-de-amor-e-odio-TZ1-2249-000',bc:'#0b0b0a',fc:'#d8d1c6'},
+  {t:'a seita',img:'img/loja/a-seita.jpg',a:'dani medina',y:2025,u:store,bc:'#8f877c',fc:'#f4f0ea'},
+  {t:'omertà',img:'img/loja/omerta.jpg',a:'m. colchero',y:2023,s:'capa dura',u:store,bc:'#f4f0ea',fc:'#3a3633'},
+  {t:'quicksilver',img:'img/loja/quicksilver.jpg',a:'callie hart',y:2026,u:store,bc:'#3a3633',fc:'#e9e3d9'}
+];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const gEl=document.getElementById('grid');
+gEl.innerHTML=shop.map(x=>`
+    <a class="item" href="${x.u}" target="_blank" rel="noopener">
+      <div class="c">${x.s?`<span class="badge">${x.s}</span>`:''}<img class="bk" src="${x.img}" alt="capa de ${x.t}" loading="lazy"></div>
+      <h3>${x.t}</h3>
+      <span class="a">${x.a} · ${x.y}</span>
+      <span class="p">${x.p?brl(x.p):'ver preço'}</span>
+    </a>`).join('');
+
+const word=document.getElementById('word');
+const letters=[...word.querySelectorAll('span')];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let px=0,py=0,active=false;const t0=performance.now();
+const st=letters.map(()=>({w:400,x:0,y:0,r:0,k:0}));
+word.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;active=true});
+word.addEventListener('pointerleave',()=>{active=false});
+word.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;active=true;letters.forEach((l,i)=>{st[i].r+=(Math.random()-.5)*30;st[i].y-=20+Math.random()*30})});
+const loop=now=>{
+  const intro=Math.max(0,1-(now-t0)/2800);
+  letters.forEach((l,i)=>{
+    const r=l.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    let tw=400,tx=0,ty=0,tr=0,tk=0;
+    if(active){const dx=px-cx,dy=py-cy,d=Math.hypot(dx,dy),R=Math.max(150,r.height*1.15),k=Math.max(0,1-d/R);
+      tw=400+380*k;tx=-dx*.16*k;ty=-dy*.22*k-k*10;tr=dx*.04*k;tk=-12*k}
+    if(intro>0){const wv=Math.max(0,Math.sin((now-t0)/280-i*.75));tw+=wv*360*intro;ty-=wv*10*intro}
+    const s=st[i];s.w+=(tw-s.w)*.13;s.x+=(tx-s.x)*.13;s.y+=(ty-s.y)*.13;s.r+=(tr-s.r)*.1;s.k+=(tk-s.k)*.13;
+    l.style.fontVariationSettings=`"wght" ${s.w.toFixed(0)}`;
+    l.style.transform=`translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px) rotate(${s.r.toFixed(2)}deg) skewX(${s.k.toFixed(2)}deg)`;
+  });
+  requestAnimationFrame(loop);
+};
+if(!still)requestAnimationFrame(loop);
+
+const vid=document.getElementById('vid'),ac=document.getElementById('ash'),ax=ac.getContext('2d'),media=document.getElementById('media');
+const mob=matchMedia('(max-aspect-ratio: 1/1)');
+vid.muted=true;vid.defaultMuted=true;vid.setAttribute('muted','');vid.playsInline=true;
+const tryPlay=()=>{if(vid.paused){const p=vid.play();if(p)p.catch(()=>{})}};
+const pick=()=>{const n=mob.matches?'vid/fogo-celular':'vid/fogo-desktop';if(!vid.src.includes(n)){vid.poster=n+'.jpg';vid.src=n+'.mp4';vid.load();tryPlay()}};
+vid.addEventListener('canplay',tryPlay);
+['touchstart','pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,tryPlay,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tryPlay()});
+pick();mob.addEventListener('change',pick);
+const mk=document.createElement('canvas'),mx2=mk.getContext('2d');mk.width=192;mk.height=108;
+let trail=[],vw=0,vh=0;
+const sizeAsh=()=>{vw=vid.videoWidth||1920;vh=vid.videoHeight||1080;ac.width=Math.round(vw/2);ac.height=Math.round(vh/2);mk.width=Math.round(vw/10);mk.height=Math.round(vh/10)};
+vid.addEventListener('loadedmetadata',sizeAsh);
+const toVid=(cx,cy)=>{const r=media.getBoundingClientRect(),s=Math.max(r.width/vw,r.height/vh),ox=(r.width-vw*s)/2,oy=(r.height-vh*s)/2;return[(cx-r.left-ox)/s,(cy-r.top-oy)/s]};
+const hero=document.getElementById('inicio');
+hero.addEventListener('pointermove',e=>{if(!vw)return;const[x,y]=toVid(e.clientX,e.clientY);trail.push([x/10,y/10])});
+const ashLoop=()=>{
+  if(vw&&vid.readyState>=2){
+    mx2.globalCompositeOperation='destination-out';mx2.fillStyle='rgba(0,0,0,.025)';mx2.fillRect(0,0,mk.width,mk.height);
+    mx2.globalCompositeOperation='source-over';
+    const R=mk.width*.07;
+    for(const[x,y]of trail){const g=mx2.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');mx2.fillStyle=g;mx2.fillRect(x-R,y-R,R*2,R*2)}
+    trail=[];
+    ax.globalCompositeOperation='copy';ax.drawImage(vid,0,0,ac.width,ac.height);
+    ax.globalCompositeOperation='destination-in';ax.drawImage(mk,0,0,ac.width,ac.height);
+  }
+  requestAnimationFrame(ashLoop);
+};
+if(!still)requestAnimationFrame(ashLoop);else{vid.removeAttribute('autoplay');vid.pause()}
+
+const ph=document.getElementById('ph');ph.addEventListener('click',()=>ph.classList.toggle('on'));
+const head=document.getElementById('head');const onScroll=()=>head.classList.toggle('solid',scrollY>innerHeight*.6);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const sc=document.getElementById('smoke'),sx=sc.getContext('2d');
+const spr=document.createElement('canvas');spr.width=spr.height=128;
+{const g=spr.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(200,196,190,1)');gr.addColorStop(.5,'rgba(170,166,160,.45)');gr.addColorStop(1,'rgba(150,146,140,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)}
+let SW,SH;const fit=()=>{SW=sc.width=innerWidth;SH=sc.height=innerHeight};fit();addEventListener('resize',fit);
+const R=Math.random;
+const puffs=Array.from({length:26},()=>({x:R()*SW,y:R()*SH,s:180+R()*380,vx:(R()-.5)*.25,vy:-.12-R()*.25,a:.025+R()*.04,ph:R()*6}));
+const flecks=Array.from({length:90},()=>({x:R()*SW,y:R()*SH,r:.6+R()*1.8,vy:.25+R()*.6,vx:(R()-.5)*.3,a:.2+R()*.45,ph:R()*6}));
+const glow=document.createElement('canvas');glow.width=glow.height=32;
+{const g=glow.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,236,200,1)');gr.addColorStop(.18,'rgba(255,140,60,.95)');gr.addColorStop(.45,'rgba(220,60,20,.35)');gr.addColorStop(1,'rgba(200,40,10,0)');g.fillStyle=gr;g.fillRect(0,0,32,32)}
+const drift=Array.from({length:14},()=>({x:R()*SW,y:R()*SH,s:6+R()*6,vy:.2+R()*.45,vx:(R()-.5)*.3,ph:R()*6}));
+const newEmber=()=>({x:SW*(.15+R()*.7),y:innerHeight*(.75+R()*.3),vx:(R()-.5)*.6,vy:-(.6+R()*1.6),life:0,max:180+R()*260,s:7+R()*9,ph:R()*6});
+const embers=Array.from({length:46},()=>{const e=newEmber();e.life=R()*e.max;e.y-=e.life*.9;return e});
+const smoke=t=>{
+  sx.clearRect(0,0,SW,SH);
+  for(const p of puffs){p.x+=p.vx+Math.sin(t/4000+p.ph)*.15;p.y+=p.vy;if(p.y<-p.s)p.y=SH+p.s/2,p.x=R()*SW;if(p.x<-p.s)p.x=SW+p.s/2;if(p.x>SW+p.s)p.x=-p.s/2;
+    sx.globalAlpha=p.a*(.75+.25*Math.sin(t/3000+p.ph));sx.drawImage(spr,p.x-p.s/2,p.y-p.s/2,p.s,p.s)}
+  sx.fillStyle='#e9e3d9';
+  for(const f of flecks){f.y+=f.vy;f.x+=f.vx+Math.sin(t/1500+f.ph)*.35;if(f.y>SH+4)f.y=-4,f.x=R()*SW;
+    sx.globalAlpha=f.a;sx.beginPath();sx.arc(f.x,f.y,f.r,0,6.283);sx.fill()}
+  for(const d of drift){d.y+=d.vy;d.x+=d.vx+Math.sin(t/1300+d.ph)*.4;if(d.y>SH+10)d.y=-10,d.x=R()*SW;
+    sx.globalAlpha=.55+.45*Math.sin(t/180+d.ph*7);sx.drawImage(glow,d.x-d.s/2,d.y-d.s/2,d.s,d.s)}
+  const hb=document.getElementById('inicio').getBoundingClientRect();
+  if(hb.bottom>0){
+    for(const e of embers){
+      e.life++;e.x+=e.vx+Math.sin(t/600+e.ph)*.5;e.y+=e.vy;e.vy*=.997;
+      if(e.life>e.max)Object.assign(e,newEmber());
+      const k=e.life/e.max,y=e.y+hb.top,cool=Math.min(1,k*1.4);
+      const fl=.7+.3*Math.sin(t/90+e.ph*9);
+      sx.globalAlpha=(1-cool)*fl*(k<.08?k/.08:1);sx.drawImage(glow,e.x-e.s/2,y-e.s/2,e.s,e.s);
+      sx.globalAlpha=cool*(1-k)*.9;sx.beginPath();sx.arc(e.x,y,1.1+e.s*.06,0,6.283);sx.fill();
+    }
+  }
+  sx.globalAlpha=1;
+  if(!still)requestAnimationFrame(smoke);
+};
+requestAnimationFrame(smoke);
+
+const world=document.getElementById('world'),wbody=document.getElementById('wbody'),wbg=document.getElementById('wbg');
+const openWorld=()=>{
+  const b=books.find(x=>x.id===location.hash.slice(1));
+  if(!b){world.classList.remove('on');document.body.style.overflow='';return}
+  wbg.style.backgroundImage=`url(${b.cover})`;
+  wbody.innerHTML=`
+    <img class="cv" src="${b.cover}" alt="capa de ${b.name}">
+    <div>
+      <span class="badge">em produção</span><br><br>
+      <img class="t" src="${b.title}" alt="${b.name}">
+      <img class="q" src="${b.quote}" alt="${b.qt}">
+      <p>este é o mundo de ${b.name}. aqui vão morar a sinopse, os personagens, a trilha, a estética e os trechos que só quem entra encontra.</p>
+      <div class="soon"><span class="badge">sinopse</span><span class="badge">personagens</span><span class="badge">playlist</span><span class="badge">moodboard</span><span class="badge">trechos</span></div>
+      <span class="note">página provisória, este mundo vai ser desenhado na próxima etapa.</span>
+    </div>`;
+  world.classList.add('on');world.scrollTop=0;document.body.style.overflow='hidden';
+};
+addEventListener('hashchange',openWorld);openWorld();
+const leave=()=>{history.pushState(null,'',location.pathname+location.search+'#livros');openWorld()};
+document.getElementById('close').addEventListener('click',leave);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&world.classList.contains('on'))leave()});
+}
+</script>
+</body>
+</html>
